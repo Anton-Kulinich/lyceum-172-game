@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b38">
+<title>Хто хоче стати ліцеїстом? — Харківський ліцей №172</title>
+<style>
+:root{
+  --navy:#101b38;--navy2:#18294f;--blue:#233d70;--gold:#f3c969;
+  --gold2:#dcae42;--cream:#fff8e8;--muted:#b9c6df;--green:#35c58a;
+  --red:#ed6a75;--panel:rgba(20,36,73,.94);--line:rgba(243,201,105,.48);
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--navy)}
+body{
+ margin:0;min-height:100vh;color:var(--cream);
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% -10%,rgba(57,91,157,.55),transparent 55%),
+ radial-gradient(circle at 10% 80%,rgba(35,61,112,.35),transparent 35%),
+ linear-gradient(145deg,#0b142c,#14264b 55%,#0d1731);
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.app{width:min(980px,100%);margin:auto;padding:20px 16px 42px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.crest{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:19px}
+.school{font-size:12px;color:var(--muted);text-align:right;line-height:1.4}
+.screen{display:none;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.hero{text-align:center;padding:clamp(30px,7vw,64px) 22px}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(32px,7vw,62px);line-height:1.04;margin:14px 0;color:var(--gold);text-shadow:0 3px 22px #0007}
+h2{font-size:clamp(23px,4vw,34px);margin:0 0 14px}
+h3{margin:0 0 8px;color:var(--gold)}
+p{line-height:1.65;color:#e1e8f5}
+.sub{color:var(--muted);max-width:650px;margin:12px auto 24px}
+.primary,.secondary,.answer,.lifeline,.profile-choice{
+ border-radius:14px;border:1px solid var(--line);transition:.18s ease
+}
+.primary{background:linear-gradient(135deg,#f7d98a,#dcae42);color:#172342;font-weight:900;padding:15px 25px;box-shadow:0 8px 22px #0004}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.secondary{background:#20365f;color:var(--cream);padding:12px 18px}
+.secondary:hover,.lifeline:hover{background:#2b477a}
+.small{font-size:13px;color:var(--muted)}
+.feature-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0}
+.pill{border:1px solid #ffffff26;border-radius:99px;padding:8px 13px;color:#dce6fa;font-size:13px}
+.progress-wrap{margin:0 0 18px}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.progress{height:8px;border-radius:20px;background:#ffffff20;overflow:hidden}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),#ffe7a7);width:0%;transition:width .35s}
+.question-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.level{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em}
+.points{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--gold);font-weight:800;white-space:nowrap}
+.question-box{background:linear-gradient(135deg,#243e70,#172b52);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:center;margin-bottom:20px}
+.question-box p{font-size:clamp(19px,3.6vw,25px);font-weight:750;color:#fff;margin:0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{background:#1d3159;color:#fff;text-align:left;padding:15px 16px;min-height:64px;display:flex;align-items:center;gap:10px}
+.answer:hover:not(:disabled){background:#2c4779;transform:translateY(-1px)}
+.answer .letter{color:var(--gold);font-weight:900;min-width:25px}
+.answer.correct{background:#14563f;border-color:var(--green)}
+.answer.wrong{background:#6a2935;border-color:var(--red)}
+.answer:disabled{cursor:default;opacity:.9}
+.feedback{min-height:28px;margin:14px 2px 0;font-weight:700;text-align:center}
+.feedback.good{color:#7ce4b7}.feedback.bad{color:#ff9ba3}
+.lifelines{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;justify-content:center}
+.lifeline{background:#1b2e54;color:#f6e8c2;padding:10px 13px;font-size:13px}
+.lifeline:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.modal-backdrop{position:fixed;inset:0;background:#050b19d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-backdrop.show{display:flex}
+.modal{width:min(520px,100%);background:#17294d;border:1px solid var(--gold);border-radius:20px;padding:25px;box-shadow:0 20px 80px #0009}
+.modal h3{text-align:center;font-size:23px}
+.modal p{text-align:center}
+.audience-bars{display:grid;gap:10px;margin:20px 0}
+.barline{display:grid;grid-template-columns:26px 1fr 42px;gap:9px;align-items:center;font-size:13px}
+.bar{height:13px;border-radius:20px;background:#ffffff20;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--gold);border-radius:20px}
+.profile-icon{font-size:54px;margin:6px 0 12px}
+.profile-card{text-align:center;max-width:720px;margin:auto}
+.profile-card .symbol{display:inline-grid;place-items:center;min-width:54px;height:54px;padding:0 10px;border-radius:14px;background:#253e6e;border:1px solid var(--gold);font-size:25px;font-weight:900;color:var(--gold);margin:12px 0}
+.profile-card ul{text-align:left;display:inline-block;color:#e1e8f5;line-height:1.8}
+.code-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:18px 0}
+.code-cell{width:48px;height:54px;border:1px solid var(--gold);border-radius:10px;background:#1d3159;display:grid;place-items:center;color:var(--gold);font-size:22px;font-weight:900}
+.code-cell.locked{color:#8391ad;border-color:#52617c}
+.safe{font-size:76px;filter:drop-shadow(0 8px 15px #0007);animation:bounce 1.2s infinite alternate}
+@keyframes bounce{to{transform:translateY(-7px)}}
+.prize-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+.prize{background:#1e345e;border:1px solid #ffffff20;border-radius:12px;padding:12px;font-size:14px}
+.vote-box{background:#102143;border:1px dashed var(--gold);padding:18px;border-radius:16px;margin-top:20px}
+.vote-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.profile-choice{padding:11px;background:#20365f;color:#fff}
+.profile-choice.selected{background:#17583f;border-color:var(--green)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #61749a;background:#0d1b37;color:#fff;margin:8px 0}
+footer{text-align:center;color:#8291ad;font-size:12px;margin-top:22px}
+@media(max-width:620px){
+ .app{padding:14px 12px 30px}.topbar{align-items:flex-start}.school{max-width:145px}
+ .answers{grid-template-columns:1fr}.answer{min-height:56px}
+ .question-head{align-items:flex-start}.prize-grid,.vote-options{grid-template-columns:1fr}
+ .panel{border-radius:18px}.lifelines{display:grid;grid-template-columns:1fr 1fr}
+ .lifeline:last-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="crest">172</div><div>КОД ЛІЦЕЮ<br><span class="small">ОБЕРИ СВІЙ ВЕКТОР</span></div></div>
+  <div class="school">ХАРКІВСЬКИЙ ЛІЦЕЙ №172<br>Твій шлях починається тут</div>
+ </header>
+
+ <main>
+  <section id="start" class="screen active">
+   <div class="panel hero">
+    <div class="kicker">Інтелектуальна гра • 9 клас</div>
+    <h1>ХТО ХОЧЕ СТАТИ<br>ЛІЦЕЇСТОМ?</h1>
+    <p class="sub">Відповідай на запитання, відкривай шість профілів навчання, збирай секретний код і відкрий фінальний сейф ліцею!</p>
+    <div class="feature-row"><span class="pill">14 запитань</span><span class="pill">6 профілів</span><span class="pill">3 підказки</span><span class="pill">Секретний код</span></div>
+    <button class="primary" id="startBtn">ПОЧАТИ ГРУ</button>
+    <p class="small">Гра розрахована на смартфони, планшети та комп'ютери.</p>
+   </div>
+  </section>
+
+  <section id="game" class="screen">
+   <div class="panel">
+    <div class="progress-wrap">
+     <div class="progress-meta"><span id="progressText">Питання 1 із 14</span><span id="categoryText">Лінгвістичний профіль</span></div>
+     <div class="progress"><span id="progressBar"></span></div>
+    </div>
+    <div class="question-head"><div class="level" id="levelText">ЕТАП 1 • ЛІНГВІСТИЧНИЙ</div><div class="points" id="pointsText">1 000 балів</div></div>
+    <div class="question-box"><p id="questionText"></p></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="lifelines">
+     <button class="lifeline" id="fiftyBtn">½  50:50</button>
+     <button class="lifeline" id="audienceBtn">▥  Допомога залу</button>
+     <button class="lifeline" id="friendBtn">☎  Дзвінок другу</button>
+    </div>
+    <div class="actions"><button class="secondary" id="continueBtn" hidden>Наступне запитання →</button></div>
+   </div>
+  </section>
+
+  <section id="profile" class="screen">
+   <div class="panel profile-card">
+    <div class="kicker">Локацію пройдено!</div>
+    <div class="profile-icon" id="profileIcon">🌐</div>
+    <h2 id="profileTitle">Лінгвістичний профіль</h2>
+    <p id="profileDescription"></p>
+    <div class="symbol" id="profileSymbol">Л</div>
+    <p class="small">Ти відкрив символ секретного коду!</p>
+    <div class="code-row" id="codeProgress"></div>
+    <button class="primary" id="profileContinue">Продовжити</button>
+   </div>
+  </section>
+
+  <section id="final" class="screen">
+   <div class="panel profile-card">
+    <div class="safe">🔐</div>
+    <div class="kicker">Усі випробування пройдено</div>
+    <h1 style="font-size:clamp(30px,6vw,48px)">СЕЙФ ВІДКРИТО!</h1>
+    <p id="finalScore" class="points" style="display:inline-block">Твій результат: 0 балів</p><p>Ти зібрав секретний код ліцею:</p>
+    <div class="code-row" id="finalCode"></div>
+    <h2 style="color:var(--gold)">Вітаємо, майбутній ліцеїсте!</h2>
+    <p>Шукаєш ідеальну локацію для прокачування скілів? Приходь у наш ліцей — тут уже понад 30 років виховують справжніх переможців!</p>
+    <h3>🎁 Лутбокс ліцеїста</h3>
+    <div class="prize-grid">
+     <div class="prize">📱 Фірмовий мем-стікерпак</div>
+     <div class="prize">🧘 Токен антистресу</div>
+     <div class="prize">⭐ Бонусні +2 бали</div>
+     <div class="prize">💡 Підказка на контрольній</div>
+     <div class="prize">🛡️ Імунітет від самостійної</div>
+     <div class="prize">🏖️ Вихідний від домашки</div>
+    </div>
+    <div class="vote-box">
+     <h3>Обери свій профіль!</h3>
+     <p class="small">Який напрям тобі найбільше сподобався?</p>
+     <div class="vote-options" id="voteOptions"></div>
+     <p id="voteResult" class="small" aria-live="polite"></p>
+     <div id="qrArea" hidden>
+      <p class="small">Відскануй QR-код, щоб перейти до анкети ліцею:</p>
+      <img id="qrImage" alt="QR-код анкети" width="180" height="180" style="background:white;padding:8px;border-radius:10px">
+      <p><a id="formLink" href="#" target="_blank" rel="noopener" style="color:#f3c969">Відкрити анкету</a></p>
+     </div>
+    </div>
+    <div class="actions">
+     <button class="primary" id="restartBtn">ЗІГРАТИ ЩЕ РАЗ</button>
+    </div>
+   </div>
+  </section>
+ </main>
+ <footer>Харківський ліцей №172 • «Код ліцею: обери свій вектор»</footer>
+</div>
+
+<div class="modal-backdrop" id="modal">
+ <div class="modal">
+  <h3 id="modalTitle">Підказка</h3>
+  <div id="modalContent"></div>
+  <div class="actions"><button class="primary" id="modalClose">Зрозуміло</button></div>
+ </div>
+</div>
+
+<script>
+/* Налаштування: вставте посилання на Google Forms у лапки, якщо потрібна анкета та QR-код. */
+const GOOGLE_FORM_URL = "";
+
+const profiles = [
+ {name:"Лінгвістичний профіль",icon:"🌐",symbol:"Л",
+  description:"Поглиблене вивчення української та англійської мов, підготовка до НМТ на високий бал, дебатні клуби, театральні студії та участь у міжнародних мовних проєктах."},
+ {name:"Історико-правовий профіль",icon:"⚖️",symbol:"І",
+  description:"Поглиблене вивчення історії та права, робота шкільного парламенту, участь у правових турнірах, дебатах і підготовка майбутніх юристів, дипломатів та державних управлінців."},
+ {name:"ІТ-профіль",icon:"💻",symbol:"Ц",
+  description:"Поглиблена математика та програмування, веброзробка, створення власних ігор і застосунків, участь в ІТ-олімпіадах і хакатонах."},
+ {name:"Біомедичний профіль",icon:"🧬",symbol:"Е",
+  description:"Поглиблені хімія та біологія, лабораторні практикуми, основи домедичної допомоги та база для вступу в медичні, фармацевтичні й ветеринарні університети."},
+ {name:"Інженерний профіль",icon:"⚙️",symbol:"Й",
+  description:"Поглиблена фізика та математика, інженерне мислення, моделювання, конструювання та підготовка до технічних, архітектурних і авіакосмічних спеціальностей."},
+ {name:"Біоінженерний профіль",icon:"🌱",symbol:"172",
+  description:"Поєднання біології, хімії та математики для тих, хто цікавиться біотехнологіями, генетикою, фармацевтичною розробкою, біоінформатикою та екоінноваціями."}
+];
+
+const questions = [
+ {p:0,q:"Який український відповідник найкраще передає значення слова «дедлайн»?",a:["Реченець","Часопис","Виконавець","Звітність"],c:0},
+ {p:0,q:"Як правильно передати українською англійську ідіому «Break a leg!» (побажання перед виступом)?",a:["Ні пуху ні пера! / Успіху!","Зламай ногу!","Обережно, слизько!","Час бігти!"],c:0},
+ {p:0,q:"Хто є автором повісті «Кайдашева сім’я»?",a:["Іван Нечуй-Левицький","Іван Франко","Панас Мирний","Михайло Коцюбинський"],c:0},
+ {p:1,q:"За сценарієм правового кейсу: учень зняв однокласника та опублікував відео без його згоди. Який вердикт пропонує завдання?",a:["Порушення","Порушення лише за умови монетизації","Порушення, якщо відео зняте на власний телефон","Порушення немає, бо це коридор ліцею"],c:0},
+ {p:1,q:"Яким документом 22 січня 1918 року було проголошено незалежність УНР?",a:["IV Універсалом","I Універсалом","III Універсалом","Актом Злуки"],c:0},
+ {p:2,q:"Переведи число 1010 із двійкової системи числення в десяткову.",a:["10","12","8","1010"],c:0},
+ {p:2,q:"Який логічний оператор потрібен у твердженні: «Учень потрапляє в ІТ-клас, якщо знає математику ___ інформатику», тобто обидві умови мають виконуватися?",a:["І (AND)","АБО (OR)","НЕ (NOT)","ЯКЩО"],c:0},
+ {p:3,q:"Які клітини крові переносять кисень в організмі людини?",a:["Еритроцити","Лейкоцити","Тромбоцити","Лімфоцити"],c:0},
+ {p:3,q:"Яка формула натрій хлориду — речовини, 0,9% розчин якої є фізіологічним розчином?",a:["NaCl","H₂O","C₆H₁₂O₆","NaHCO₃"],c:0},
+ {p:4,q:"Напруга U = 220 В, сила струму I = 2 А. Який опір R за законом Ома R = U / I?",a:["110 Ом","440 Ом","222 Ом","218 Ом"],c:0},
+ {p:4,q:"Яку фізичну величину вимірюють у Ньютонах?",a:["Силу","Потужність","Роботу","Тиск"],c:0},
+ {p:5,q:"Які організми використовують у біотехнологіях для очищення води згідно із завданням?",a:["Бактерії та мікроводорості","Віруси та бактеріофаги","Мохи та лишайники","Комахи та ракоподібні"],c:0},
+ {p:5,q:"Яке значення pH має чиста нейтральна вода?",a:["pH = 7","pH = 0","pH = 5,5","pH = 14"],c:0},
+ {p:5,q:"Один біореактор очищує 20 л води за годину. Скільки реакторів потрібно, щоб очистити 120 л за 2 години?",a:["3 реактори","2 реактори","4 реактори","6 реакторів"],c:0}
+];
+
+const letters=["A","B","C","D"];
+const points=[1000,2000,3000,4000,5000,6000,7000,8000,9000,10000,11000,12000,13000,14000];
+let current=0,score=0,used={fifty:false,audience:false,friend:false},locked=false,earned=[];
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+function shuffleQuestion(q){
+ const items=q.a.map((text,i)=>({text,correct:i===q.c}));
+ for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}
+ return items;
+}
+let currentOptions=[];
+function startGame(){
+ current=0;score=0;used={fifty:false,audience:false,friend:false};locked=false;earned=[];
+ ["fiftyBtn","audienceBtn","friendBtn"].forEach(id=>$(id).disabled=false);
+ show("game");renderQuestion();
+}
+function renderQuestion(){
+ locked=false;
+ const q=questions[current],profile=profiles[q.p];
+ $("progressText").textContent=`Питання ${current+1} із ${questions.length}`;
+ $("categoryText").textContent=profile.name;
+ $("progressBar").style.width=`${current/questions.length*100}%`;
+ $("levelText").textContent=`ЕТАП ${q.p+1} • ${profile.name.toUpperCase()}`;
+ $("pointsText").textContent=`${points[current].toLocaleString("uk-UA")} балів`;
+ $("questionText").textContent=q.q;
+ $("feedback").textContent="";$("feedback").className="feedback";
+ $("continueBtn").hidden=true;
+ currentOptions=shuffleQuestion(q);
+ const container=$("answers");container.innerHTML="";
+ currentOptions.forEach((opt,i)=>{
+  const b=document.createElement("button");b.className="answer";b.dataset.correct=String(opt.correct);
+  b.innerHTML=`<span class="letter">${letters[i]}:</span><span></span>`;b.querySelector("span:last-child").textContent=opt.text;
+  b.addEventListener("click",()=>chooseAnswer(i,b));container.appendChild(b);
+ });
+ $("fiftyBtn").disabled=used.fifty;$("audienceBtn").disabled=used.audience;$("friendBtn").disabled=used.friend;
+}
+function chooseAnswer(index,button){
+ if(locked)return;locked=true;
+ const correct=button.dataset.correct==="true";
+ document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.dataset.correct==="true")b.classList.add("correct");});
+ if(correct){score+=points[current];$("feedback").textContent="Правильно! Чудова робота — рухаємося далі."; $("feedback").classList.add("good");}
+ else{button.classList.add("wrong");$("feedback").textContent="Цього разу відповідь неправильна. Правильний варіант підсвічено."; $("feedback").classList.add("bad");}
+ $("continueBtn").textContent=current===questions.length-1?"До фіналу →":"Наступне запитання →";
+ $("continueBtn").hidden=false;
+}
+function continueGame(){
+ const oldProfile=questions[current].p;
+ current++;
+ if(current>=questions.length){showFinal();return;}
+ const newProfile=questions[current].p;
+ if(newProfile!==oldProfile){earned.push(oldProfile);showProfile(oldProfile);}
+ else renderQuestion();
+}
+function renderCode(target,completed){
+ target.innerHTML="";
+ profiles.forEach((p,i)=>{
+  const d=document.createElement("div");d.className="code-cell"+(completed.includes(i)?"":" locked");
+  d.textContent=completed.includes(i)?p.symbol:"?";
+  target.appendChild(d);
+ });
+}
+function showProfile(index){
+ const p=profiles[index];
+ $("profileIcon").textContent=p.icon;$("profileTitle").textContent=p.name;
+ $("profileDescription").textContent=p.description;$("profileSymbol").textContent=p.symbol;
+ renderCode($("codeProgress"),earned);
+ show("profile");
+}
+function showFinal(){
+ if(!earned.includes(5))earned.push(5);
+ $("finalScore").textContent=`Твій результат: ${score.toLocaleString("uk-UA")} балів із ${points.reduce((a,b)=>a+b,0).toLocaleString("uk-UA")}`;
+ $("progressBar").style.width="100%";
+ $("finalCode").innerHTML="";
+ ["Л","І","Ц","Е","Й","172"].forEach(s=>{const d=document.createElement("div");d.className="code-cell";d.textContent=s;$("finalCode").appendChild(d);});
+ const vote=$("voteOptions");vote.innerHTML="";
+ profiles.forEach((p,i)=>{const b=document.createElement("button");b.className="profile-choice";b.textContent=p.name;b.addEventListener("click",()=>{vote.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("voteResult").textContent=`Твій вибір: ${p.name}. Дякуємо за участь!`;});vote.appendChild(b);});
+ if(GOOGLE_FORM_URL.trim()){
+  $("qrArea").hidden=false;$("formLink").href=GOOGLE_FORM_URL;
+  $("qrImage").src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(GOOGLE_FORM_URL);
+ }else{$("qrArea").hidden=true;}
+ show("final");
+}
+function modal(title,content){
+ $("modalTitle").textContent=title;$("modalContent").innerHTML=content;$("modal").classList.add("show");
+}
+function useFifty(){
+ if(used.fifty||locked)return;used.fifty=true;$("fiftyBtn").disabled=true;
+ const wrong=[...document.querySelectorAll(".answer")].filter(b=>b.dataset.correct!=="true");
+ wrong.sort(()=>Math.random()-.5).slice(0,2).forEach(b=>{b.disabled=true;b.style.visibility="hidden";});
+}
+function useAudience(){
+ if(used.audience||locked)return;used.audience=true;$("audienceBtn").disabled=true;
+ const correct=currentOptions.findIndex(x=>x.correct);
+ let vals=[8,8,8,8];vals[correct]=76;
+ let rest=24;for(let i=0;i<4;i++){if(i!==correct){const n=Math.floor(Math.random()*(rest+1));vals[i]=n;rest-=n;}}
+ vals[correct]+=rest;
+ const content=`<p>Результати умовного голосування глядачів:</p><div class="audience-bars">${vals.map((v,i)=>`<div class="barline"><b>${letters[i]}</b><div class="bar"><span style="width:${v}%"></span></div><b>${v}%</b></div>`).join("")}</div><p class="small">Це ігрова підказка, а не реальне опитування інших учасників.</p>`;
+ modal("Допомога залу",content);
+}
+function useFriend(){
+ if(used.friend||locked)return;used.friend=true;$("friendBtn").disabled=true;
+ const correct=currentOptions.findIndex(x=>x.correct);
+ const friendSure=Math.random()>.25;
+ let suggestion=friendSure?`Я думаю, правильна відповідь — ${letters[correct]}.`:`Не зовсім упевнений, але спробуй варіант ${letters[(correct+1)%4]}.`;
+ modal("Дзвінок другу",`<p>📞 Друг відповідає:</p><h2 style="text-align:center;color:#f3c969">${suggestion}</h2><p class="small">Порада друга може бути правильною або помилковою — вирішуй самостійно.</p>`);
+}
+function restart(){show("start");}
+$("startBtn").addEventListener("click",startGame);
+$("continueBtn").addEventListener("click",continueGame);
+$("profileContinue").addEventListener("click",()=>{show("game");renderQuestion();});
+$("restartBtn").addEventListener("click",restart);
+$("fiftyBtn").addEventListener("click",useFifty);
+$("audienceBtn").addEventListener("click",useAudience);
+$("friendBtn").addEventListener("click",useFriend);
+$("modalClose").addEventListener("click",()=>$("modal").classList.remove("show"));
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show");});
+</script>
+</body>
+</html>
