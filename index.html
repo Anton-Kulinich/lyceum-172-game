@@ -120,6 +120,8 @@ p{line-height:1.65;color:#e1e8f5}
 #submitResultBtn{width:100%;margin-top:8px}
 #submitResultBtn:disabled{opacity:.45;cursor:not-allowed}
 #submitStatus{min-height:22px;margin-top:10px}
+.certificate-card{border:1px solid var(--gold);border-radius:18px;background:linear-gradient(145deg,#243e70,#142849);padding:20px;margin:22px auto;max-width:520px}
+.certificate-card .primary{width:100%}
 
 .profile-choice{padding:11px;background:#20365f;color:#fff}
 .profile-choice.selected{background:#17583f;border-color:var(--green)}
@@ -148,9 +150,9 @@ footer{text-align:center;color:#8291ad;font-size:12px;margin-top:22px}
     <div class="hero-crest-wrap">
      <img class="hero-crest" src="assets/lyceum-crest.png" alt="Емблема Харківського ліцею №172">
     </div>
-    <div class="kicker">Інтелектуальна гра • 9 клас</div>
+    <div class="kicker">Інтелектуальна гра</div>
     <h1>ХТО ХОЧЕ СТАТИ<br>ЛІЦЕЇСТОМ?</h1>
-    <p class="sub">Відповідай на запитання, відкривай шість профілів навчання, збирай секретний код і відкрий фінальний сейф ліцею!</p>
+    <p class="sub">Відповідай на запитання, відкривай шість профілів навчання, збирай символи та відкрий скриньку з подарунками!</p>
     <div class="feature-row"><span class="pill">14 запитань</span><span class="pill">6 профілів</span><span class="pill">3 підказки</span><span class="pill">Секретний код</span></div>
     <button class="primary" id="startBtn">ПОЧАТИ ГРУ</button>
     <p class="small">Гра розрахована на смартфони, планшети та комп'ютери.</p>
@@ -202,13 +204,45 @@ footer{text-align:center;color:#8291ad;font-size:12px;margin-top:22px}
 
   <section id="final" class="screen">
    <div class="panel profile-card">
-    <div class="safe">🔐</div>
     <div class="kicker">Усі випробування пройдено</div>
-    <h1 style="font-size:clamp(30px,6vw,48px)">СЕЙФ ВІДКРИТО!</h1>
-    <p id="finalScore" class="points" style="display:inline-block">Твій результат: 0 балів</p><p>Ти зібрав секретний код ліцею:</p>
+    <div class="safe">🎁</div>
+    <h1 style="font-size:clamp(30px,6vw,48px)">ВІДКРИЙ СКРИНЬКУ З ПОДАРУНКАМИ!</h1>
+    <p id="finalScore" class="points" style="display:inline-block">Твій результат: 0 балів</p>
+    <p>Ти пройшов усі випробування та зібрав символи ліцею. Залишилося заповнити коротку форму — і відкриється сторінка з подарунками!</p>
     <div class="code-row" id="finalCode"></div>
-    <h2 style="color:var(--gold)">Вітаємо, майбутній ліцеїсте!</h2>
-    <p>Шукаєш ідеальну локацію для прокачування скілів? Приходь у наш ліцей — тут уже понад 30 років виховують справжніх переможців!</p>
+    <div class="vote-box">
+     <h3>Обери свій профіль!</h3>
+     <p class="small">Який напрям тобі найбільше сподобався?</p>
+     <div class="vote-options" id="voteOptions"></div>
+     <label for="studentFirstName" class="small" style="display:block;text-align:left;margin-top:16px">Ім’я</label>
+     <input id="studentFirstName" type="text" maxlength="40" autocomplete="given-name" placeholder="Введи ім’я">
+     <label for="studentLastName" class="small" style="display:block;text-align:left;margin-top:8px">Прізвище</label>
+     <input id="studentLastName" type="text" maxlength="50" autocomplete="family-name" placeholder="Введи прізвище">
+     <button class="primary" id="submitResultBtn" disabled>ВІДПРАВИТИ РЕЗУЛЬТАТ І ВІДКРИТИ ПОДАРУНОК</button>
+     <p id="submitStatus" class="small" aria-live="polite"></p>
+     <p id="voteResult" class="small" aria-live="polite"></p>
+    </div>
+   </div>
+  </section>
+
+  <section id="prizes" class="screen">
+   <div class="panel profile-card">
+    <div class="kicker">Вітаємо, майбутній ліцеїсте!</div>
+    <div class="safe">🎁</div>
+    <h1 style="font-size:clamp(30px,6vw,48px)">СКРИНЬКУ ВІДКРИТО!</h1>
+    <p id="prizeStudentName" class="points" style="display:inline-block"></p>
+    <p>Дякуємо за участь у грі Харківського ліцею №172!</p>
+    <h3>🎉 Твій випадковий подарунок</h3>
+    <div class="gift-card" id="giftCard" aria-live="polite">
+     <div class="gift-icon" id="giftIcon">🎁</div>
+     <div class="gift-name" id="giftName">Твій подарунок</div>
+     <p class="gift-description" id="giftDescription"></p>
+    </div>
+    <div class="certificate-card">
+     <h3>🏅 Твій сертифікат учасника</h3>
+     <p class="small">Завантаж сертифікат із твоїм ім’ям та прізвищем.</p>
+     <button class="primary" id="downloadCertificateBtn">ЗАВАНТАЖИТИ СЕРТИФІКАТ PNG</button>
+    </div>
     <div class="sticker-bonus">
      <div>
       <h3>🎉 Додатковий подарунок для кожного!</h3>
@@ -217,30 +251,7 @@ footer{text-align:center;color:#8291ad;font-size:12px;margin-top:22px}
      </div>
      <img class="sticker-qr" src="assets/sticker-pack-qr.png" alt="QR-код для відкриття стікерпаку ліцею №172 у Telegram">
     </div>
-    <h3>🎁 Твій випадковий подарунок</h3>
-    <div class="gift-card" id="giftCard" aria-live="polite">
-     <div class="gift-icon" id="giftIcon">🎁</div>
-     <div class="gift-name" id="giftName">Лутбокс ліцеїста</div>
-     <p class="gift-description" id="giftDescription">Відкриваємо твій подарунок...</p>
-    </div>
-    <div class="vote-box">
-     <h3>Обери свій профіль!</h3>
-     <p class="small">Який напрям тобі найбільше сподобався?</p>
-     <div class="vote-options" id="voteOptions"></div>
-     <label for="playerNickname" class="small" style="display:block;text-align:left;margin-top:16px">Твоє прізвище та ім’я</label>
-     <input id="playerNickname" type="text" maxlength="50" autocomplete="nickname" placeholder="">
-     <button class="primary" id="submitResultBtn" disabled>НАДІСЛАТИ РЕЗУЛЬТАТ</button>
-     <p id="submitStatus" class="small" aria-live="polite"></p>
-     <p id="voteResult" class="small" aria-live="polite"></p>
-     <div id="qrArea" hidden>
-      <p class="small">Відскануй QR-код, щоб перейти до анкети ліцею:</p>
-      <img id="qrImage" alt="QR-код анкети" width="180" height="180" style="background:white;padding:8px;border-radius:10px">
-      <p><a id="formLink" href="#" target="_blank" rel="noopener" style="color:#f3c969">Відкрити анкету</a></p>
-     </div>
-    </div>
-    <div class="actions">
-     <button class="primary" id="restartBtn">ЗІГРАТИ ЩЕ РАЗ</button>
-    </div>
+    <p class="small">Харківський ліцей №172 • «Код ліцею: обери свій вектор»</p>
    </div>
   </section>
  </main>
@@ -317,6 +328,7 @@ const gifts = [
 let current=0,score=0,used={fifty:false,audience:false,friend:false},locked=false,earned=[];
 let questionStartedAt=0,timerInterval=null,timeLeft=QUESTION_TIME,questionPoints=0;
 let gameStartedAt=0,correctAnswers=0,selectedProfileIndex=null,finalGift=null,resultSubmitted=false;
+let studentFirstName="",studentLastName="",participantCode="";
 const $=id=>document.getElementById(id);
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 function shuffleQuestion(q){
@@ -448,58 +460,66 @@ function showProfile(index){
 function showFinal(){
  stopTimer();
  if(!earned.includes(5))earned.push(5);
- const gift=gifts[Math.floor(Math.random()*gifts.length)];
- finalGift=gift;
- $("giftIcon").textContent=gift.icon;
- $("giftName").textContent=gift.name;
- $("giftDescription").textContent=gift.description;
+ finalGift=null;
  $("finalScore").textContent=`Твій результат: ${score.toLocaleString("uk-UA")} балів із ${(questions.length*MAX_POINTS).toLocaleString("uk-UA")}`;
- $("progressBar").style.width="100%";
  $("finalCode").innerHTML="";
- ["Л","І","Ц","Е","Й","172"].forEach(s=>{const d=document.createElement("div");d.className="code-cell";d.textContent=s;$("finalCode").appendChild(d);});
+ ["Л","І","Ц","Е","Й","172"].forEach(sym=>{const d=document.createElement("div");d.className="code-cell";d.textContent=sym;$("finalCode").appendChild(d);});
  const vote=$("voteOptions");vote.innerHTML="";
  selectedProfileIndex=null;
- $("playerNickname").value="";
+ $("studentFirstName").value="";
+ $("studentLastName").value="";
  $("submitResultBtn").disabled=true;
- $("submitResultBtn").textContent="НАДІСЛАТИ РЕЗУЛЬТАТ";
+ $("submitResultBtn").textContent="ВІДПРАВИТИ РЕЗУЛЬТАТ І ВІДКРИТИ ПОДАРУНОК";
  $("submitStatus").textContent="";
  $("voteResult").textContent="";
- profiles.forEach((p,i)=>{const b=document.createElement("button");b.className="profile-choice";b.textContent=p.name;b.addEventListener("click",()=>{selectedProfileIndex=i;vote.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("voteResult").textContent=`Твій вибір: ${p.name}. Тепер введи нікнейм і надішли результат.`;updateSubmitButton();});vote.appendChild(b);});
- if(GOOGLE_FORM_URL.trim()){
-  $("qrArea").hidden=false;$("formLink").href=GOOGLE_FORM_URL;
-  $("qrImage").src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(GOOGLE_FORM_URL);
- }else{$("qrArea").hidden=true;}
+ resultSubmitted=false;
+ profiles.forEach((p,i)=>{
+  const btn=document.createElement("button");
+  btn.className="profile-choice";
+  btn.textContent=p.name;
+  btn.addEventListener("click",()=>{
+   selectedProfileIndex=i;
+   vote.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));
+   btn.classList.add("selected");
+   $("voteResult").textContent=`Обраний профіль: ${p.name}.`;
+   updateSubmitButton();
+  });
+  vote.appendChild(btn);
+ });
  show("final");
 }
 function updateSubmitButton(){
- const nickname=$("playerNickname").value.trim();
- $("submitResultBtn").disabled=!(selectedProfileIndex!==null && nickname.length>0 && !resultSubmitted);
+ const first=$("studentFirstName").value.trim();
+ const last=$("studentLastName").value.trim();
+ $("submitResultBtn").disabled=!(selectedProfileIndex!==null && first.length>0 && last.length>0 && !resultSubmitted);
 }
 async function submitGameResult(){
  if(resultSubmitted)return;
- const nickname=$("playerNickname").value.trim().replace(/\\s+/g," ");
- if(!nickname){$("submitStatus").textContent="Введи нікнейм.";return;}
+ studentFirstName=$("studentFirstName").value.trim().replace(/\s+/g," ");
+ studentLastName=$("studentLastName").value.trim().replace(/\s+/g," ");
+ if(!studentFirstName || !studentLastName){$("submitStatus").textContent="Введи ім’я та прізвище.";return;}
  if(selectedProfileIndex===null){$("submitStatus").textContent="Спочатку обери профіль.";return;}
- if(nickname.length>30){$("submitStatus").textContent="Нікнейм має містити не більше 30 символів.";return;}
+ if(studentFirstName.length>40 || studentLastName.length>50){$("submitStatus").textContent="Перевір довжину імені та прізвища.";return;}
  if(!GOOGLE_SCRIPT_URL.startsWith("https://") || GOOGLE_SCRIPT_URL.includes("ВСТАВТЕ_URL")){
   $("submitStatus").textContent="Інтеграцію ще не налаштовано: додай URL Google Apps Script у код гри.";
   return;
  }
+ if(!finalGift)finalGift=gifts[Math.floor(Math.random()*gifts.length)];
+ participantCode= studentLastName + " " + studentFirstName;
  const payload={
-  nickname:nickname,
+  nickname:participantCode,
   profile:profiles[selectedProfileIndex].name,
   score:score,
   correctAnswers:correctAnswers,
   totalQuestions:questions.length,
   durationSeconds:Math.max(0,Math.round((Date.now()-gameStartedAt)/1000)),
-  gift:finalGift ? finalGift.name : "",
-  gameVersion:"4"
+  gift:finalGift.name,
+  gameVersion:"5"
  };
  $("submitResultBtn").disabled=true;
  $("submitResultBtn").textContent="НАДСИЛАННЯ...";
- $("submitStatus").textContent="Надсилаємо результат до таблиці...";
+ $("submitStatus").textContent="Надсилаємо результат...";
  try{
-  // text/plain avoids a CORS preflight; no-cors means the browser cannot read Apps Script's response.
   await fetch(GOOGLE_SCRIPT_URL,{
    method:"POST",
    mode:"no-cors",
@@ -507,13 +527,63 @@ async function submitGameResult(){
    body:JSON.stringify(payload)
   });
   resultSubmitted=true;
-  $("submitResultBtn").textContent="РЕЗУЛЬТАТ НАДІСЛАНО";
-  $("submitStatus").textContent="Запит відправлено. Дякуємо за участь!";
+  $("prizeStudentName").textContent=`${studentFirstName} ${studentLastName}`;
+  $("giftIcon").textContent=finalGift.icon;
+  $("giftName").textContent=finalGift.name;
+  $("giftDescription").textContent=finalGift.description;
+  show("prizes");
  }catch(error){
   $("submitResultBtn").disabled=false;
   $("submitResultBtn").textContent="СПРОБУВАТИ ЩЕ РАЗ";
   $("submitStatus").textContent="Не вдалося відправити дані. Перевір підключення до інтернету та спробуй ще раз.";
  }
+}
+function downloadCertificate(){
+ const canvas=document.createElement("canvas");
+ canvas.width=1600;canvas.height=1100;
+ const ctx=canvas.getContext("2d");
+ const draw=()=>{
+  const bg=ctx.createLinearGradient(0,0,1600,1100);
+  bg.addColorStop(0,"#fffaf0");bg.addColorStop(1,"#f1e3c2");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1600,1100);
+  ctx.fillStyle="#10264b";ctx.fillRect(34,34,1532,1032);
+  ctx.fillStyle="#fffaf0";ctx.fillRect(54,54,1492,992);
+  ctx.strokeStyle="#c49a3a";ctx.lineWidth=8;ctx.strokeRect(82,82,1436,936);
+  ctx.strokeStyle="#17365d";ctx.lineWidth=2;ctx.strokeRect(101,101,1398,898);
+  ctx.textAlign="center";
+  ctx.fillStyle="#17365d";ctx.font="bold 40px Georgia,serif";
+  ctx.fillText("ХАРКІВСЬКИЙ ЛІЦЕЙ №172",800,310);
+  ctx.fillStyle="#b1872f";ctx.font="bold 76px Georgia,serif";
+  ctx.fillText("СЕРТИФІКАТ",800,420);
+  ctx.fillStyle="#17365d";ctx.font="34px Georgia,serif";
+  ctx.fillText("учасника інтелектуальної гри",800,485);
+  ctx.fillStyle="#172b4d";ctx.font="bold 66px Georgia,serif";
+  ctx.fillText(`${studentFirstName} ${studentLastName}`,800,610,1280);
+  ctx.strokeStyle="#c49a3a";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(300,645);ctx.lineTo(1300,645);ctx.stroke();
+  ctx.fillStyle="#17365d";ctx.font="30px Georgia,serif";
+  ctx.fillText("«Хто хоче стати ліцеїстом?»",800,720);
+  ctx.font="26px Georgia,serif";
+  ctx.fillText("за активність, допитливість та проходження всіх випробувань",800,780);
+  ctx.fillStyle="#9a742b";ctx.font="bold 32px Georgia,serif";
+  ctx.fillText(`Результат: ${score.toLocaleString("uk-UA")} балів`,800,860);
+  ctx.fillStyle="#17365d";ctx.font="24px Georgia,serif";
+  ctx.fillText(`Подарунок: ${finalGift ? finalGift.name : "участь у грі"}`,800,915);
+  ctx.font="22px Georgia,serif";
+  ctx.fillText(new Date().toLocaleDateString("uk-UA"),800,970);
+  ctx.fillStyle="#b1872f";
+  for(let x=155;x<=1445;x+=34){ctx.beginPath();ctx.arc(x,145,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x,955,4,0,Math.PI*2);ctx.fill();}
+  const link=document.createElement("a");
+  link.download=`Сертифікат_${studentLastName}_${studentFirstName}.png`.replace(/\s+/g,"_");
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+ };
+ const logo=new Image();
+ logo.onload=()=>{
+  ctx.drawImage(logo,700,105,200,180);
+  draw();
+ };
+ logo.onerror=draw;
+ logo.src="assets/lyceum-crest.png";
 }
 function modal(title,content){
  $("modalTitle").textContent=title;$("modalContent").innerHTML=content;$("modal").classList.add("show");
@@ -539,12 +609,12 @@ function useFriend(){
  let suggestion=friendSure?`Я думаю, правильна відповідь — ${letters[correct]}.`:`Не зовсім упевнений, але спробуй варіант ${letters[(correct+1)%4]}.`;
  modal("Дзвінок другу",`<p>📞 Друг відповідає:</p><h2 style="text-align:center;color:#f3c969">${suggestion}</h2><p class="small">Порада друга може бути правильною або помилковою — вирішуй самостійно.</p>`);
 }
-function restart(){stopTimer();show("start");}
 $("startBtn").addEventListener("click",startGame);
 $("continueBtn").addEventListener("click",continueGame);
 $("profileContinue").addEventListener("click",()=>{show("game");renderQuestion();});
-$("restartBtn").addEventListener("click",restart);
-$("playerNickname").addEventListener("input",updateSubmitButton);
+$("studentFirstName").addEventListener("input",updateSubmitButton);
+$("studentLastName").addEventListener("input",updateSubmitButton);
+$("downloadCertificateBtn").addEventListener("click",downloadCertificate);
 $("submitResultBtn").addEventListener("click",submitGameResult);
 $("fiftyBtn").addEventListener("click",useFifty);
 $("audienceBtn").addEventListener("click",useAudience);
