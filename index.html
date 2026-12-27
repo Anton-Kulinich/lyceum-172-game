@@ -574,38 +574,38 @@ async function downloadCertificate(){
  ctx.strokeStyle="#17365d";ctx.lineWidth=2;ctx.strokeRect(101,101,1398,998);
 
  // Оригінальний логотип ліцею.
- drawContain(schoolLogo,735,115,130,130);
+ drawContain(schoolLogo,705,95,190,190);
  ctx.textAlign="center";
  ctx.fillStyle="#17365d";ctx.font="bold 36px Georgia,serif";
- ctx.fillText("ХАРКІВСЬКИЙ ЛІЦЕЙ №172",800,285);
+ ctx.fillText("ХАРКІВСЬКИЙ ЛІЦЕЙ №172",800,315);
 
  // Логотип і назва саме того профілю, який обрав учень.
- drawContain(profileLogo,690,310,220,145);
+ drawContain(profileLogo,650,335,300,190);
  ctx.fillStyle="#9a742b";ctx.font="bold 30px Georgia,serif";
- ctx.fillText(profiles[selectedProfileIndex].name.toUpperCase(),800,490,1280);
+ ctx.fillText(profiles[selectedProfileIndex].name.toUpperCase(),800,560,1280);
 
  ctx.fillStyle="#b1872f";ctx.font="bold 76px Georgia,serif";
- ctx.fillText("СЕРТИФІКАТ",800,600);
+ ctx.fillText("СЕРТИФІКАТ",800,655);
  ctx.fillStyle="#17365d";ctx.font="34px Georgia,serif";
- ctx.fillText("учасника інтелектуальної гри",800,665);
+ ctx.fillText("учасника інтелектуальної гри",800,715);
  ctx.fillStyle="#172b4d";ctx.font="bold 66px Georgia,serif";
- ctx.fillText(`${studentFirstName} ${studentLastName}`,800,775,1280);
+ ctx.fillText(`${studentFirstName} ${studentLastName}`,800,805,1280);
  ctx.strokeStyle="#c49a3a";ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(300,810);ctx.lineTo(1300,810);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(300,845);ctx.lineTo(1300,845);ctx.stroke();
  ctx.fillStyle="#17365d";ctx.font="30px Georgia,serif";
- ctx.fillText("«Хто хоче стати ліцеїстом?»",800,875);
+ ctx.fillText("«Хто хоче стати ліцеїстом?»",800,910);
  ctx.font="26px Georgia,serif";
- ctx.fillText("за активність, допитливість та проходження всіх випробувань",800,930);
+ ctx.fillText("за активність, допитливість та проходження всіх випробувань",800,955);
  ctx.fillStyle="#9a742b";ctx.font="bold 32px Georgia,serif";
- ctx.fillText(`Результат: ${score.toLocaleString("uk-UA")} балів`,800,990);
+ ctx.fillText(`Результат: ${score.toLocaleString("uk-UA")} балів`,800,1010);
  ctx.fillStyle="#17365d";ctx.font="24px Georgia,serif";
- ctx.fillText(`Подарунок: ${finalGift ? finalGift.name : "участь у грі"}`,800,1040);
- ctx.fillText(new Date().toLocaleDateString("uk-UA"),800,1080);
+ ctx.fillText(`Подарунок: ${finalGift ? finalGift.name : "участь у грі"}`,800,1055);
+ ctx.fillText(new Date().toLocaleDateString("uk-UA"),800,1090);
 
  ctx.fillStyle="#b1872f";
  for(let x=155;x<=1445;x+=34){
   ctx.beginPath();ctx.arc(x,145,4,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.arc(x,1055,4,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(x,1120,4,0,Math.PI*2);ctx.fill();
  }
 
  try{
