@@ -71,6 +71,13 @@ p{line-height:1.65;color:#e1e8f5}
 .gift-icon{font-size:64px;margin:4px 0 12px}
 .gift-name{font-size:clamp(21px,4vw,28px);font-weight:900;color:var(--gold);margin:8px 0}
 .gift-description{color:#e1e8f5}
+.sticker-bonus{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;text-align:left;border:1px solid var(--gold);border-radius:18px;background:linear-gradient(145deg,#243e70,#142849);padding:18px;margin:16px auto 22px;max-width:620px}
+.sticker-bonus h3{margin:0 0 8px}
+.sticker-bonus p{margin:6px 0 12px}
+.sticker-link{display:inline-block;color:#172342;background:linear-gradient(135deg,#f7d98a,#dcae42);font-weight:900;text-decoration:none;padding:11px 15px;border-radius:11px}
+.sticker-qr{width:160px;height:160px;object-fit:contain;background:#fff;border:7px solid #fff;border-radius:12px;justify-self:center}
+@media(max-width:520px){.sticker-bonus{grid-template-columns:1fr;text-align:center}.sticker-qr{width:190px;height:190px;grid-row:1}}
+
 .level{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em}
 .points{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--gold);font-weight:800;white-space:nowrap}
 .question-box{background:linear-gradient(135deg,#243e70,#172b52);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:center;margin-bottom:20px}
@@ -110,6 +117,10 @@ p{line-height:1.65;color:#e1e8f5}
 .prize{background:#1e345e;border:1px solid #ffffff20;border-radius:12px;padding:12px;font-size:14px}
 .vote-box{background:#102143;border:1px dashed var(--gold);padding:18px;border-radius:16px;margin-top:20px}
 .vote-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+#submitResultBtn{width:100%;margin-top:8px}
+#submitResultBtn:disabled{opacity:.45;cursor:not-allowed}
+#submitStatus{min-height:22px;margin-top:10px}
+
 .profile-choice{padding:11px;background:#20365f;color:#fff}
 .profile-choice.selected{background:#17583f;border-color:var(--green)}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid #61749a;background:#0d1b37;color:#fff;margin:8px 0}
@@ -198,6 +209,14 @@ footer{text-align:center;color:#8291ad;font-size:12px;margin-top:22px}
     <div class="code-row" id="finalCode"></div>
     <h2 style="color:var(--gold)">Вітаємо, майбутній ліцеїсте!</h2>
     <p>Шукаєш ідеальну локацію для прокачування скілів? Приходь у наш ліцей — тут уже понад 30 років виховують справжніх переможців!</p>
+    <div class="sticker-bonus">
+     <div>
+      <h3>🎉 Додатковий подарунок для кожного!</h3>
+      <p><strong>Фірмовий стікерпак ліцею №172</strong> — забирай у Telegram. Він надається додатково до твого випадкового призу.</p>
+      <a class="sticker-link" href="https://t.me/addstickers/Lcej172" target="_blank" rel="noopener">Відкрити стікерпак у Telegram ↗</a>
+     </div>
+     <img class="sticker-qr" src="assets/sticker-pack-qr.png" alt="QR-код для відкриття стікерпаку ліцею №172 у Telegram">
+    </div>
     <h3>🎁 Твій випадковий подарунок</h3>
     <div class="gift-card" id="giftCard" aria-live="polite">
      <div class="gift-icon" id="giftIcon">🎁</div>
@@ -208,6 +227,10 @@ footer{text-align:center;color:#8291ad;font-size:12px;margin-top:22px}
      <h3>Обери свій профіль!</h3>
      <p class="small">Який напрям тобі найбільше сподобався?</p>
      <div class="vote-options" id="voteOptions"></div>
+     <label for="playerNickname" class="small" style="display:block;text-align:left;margin-top:16px">Твоє прізвище та ім’я</label>
+     <input id="playerNickname" type="text" maxlength="50" autocomplete="nickname" placeholder="">
+     <button class="primary" id="submitResultBtn" disabled>НАДІСЛАТИ РЕЗУЛЬТАТ</button>
+     <p id="submitStatus" class="small" aria-live="polite"></p>
      <p id="voteResult" class="small" aria-live="polite"></p>
      <div id="qrArea" hidden>
       <p class="small">Відскануй QR-код, щоб перейти до анкети ліцею:</p>
@@ -235,6 +258,8 @@ footer{text-align:center;color:#8291ad;font-size:12px;margin-top:22px}
 <script>
 /* Налаштування: вставте посилання на Google Forms у лапки, якщо потрібна анкета та QR-код. */
 const GOOGLE_FORM_URL = "";
+// Встав сюди URL вебзастосунку Google Apps Script після Deploy → Web app.
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzB4okOj9oHv2yrZKUKfeB9f6dSXpaLzArTAk6A_s4ZtCAvX2PwwTfMzXt6TUbihy_P/exec";
 
 const profiles = [
  {name:"Лінгвістичний профіль",icon:"🌐",symbol:"Л",
@@ -281,7 +306,6 @@ const profileLogoFiles = [
  "assets/bioengineering.png"
 ];
 const gifts = [
- {icon:"📱",name:"Фірмовий мем-стікерпак",description:"Цифровий бонус для майбутнього ліцеїста."},
  {icon:"🧘",name:"Токен антистресу",description:"Право один раз перенести дедлайн здачі проєкту з одного предмету на тиждень."},
  {icon:"🏆",name:"Автоматичні 12 балів",description:"Отримання максимальної оцінки з одного предмета. Можна використати один раз."},
  {icon:"💡",name:"Підказка на контрольній",description:"Право один раз скористатися допомогою вчителя під час контрольної роботи."},
@@ -292,6 +316,7 @@ const gifts = [
 ];
 let current=0,score=0,used={fifty:false,audience:false,friend:false},locked=false,earned=[];
 let questionStartedAt=0,timerInterval=null,timeLeft=QUESTION_TIME,questionPoints=0;
+let gameStartedAt=0,correctAnswers=0,selectedProfileIndex=null,finalGift=null,resultSubmitted=false;
 const $=id=>document.getElementById(id);
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
 function shuffleQuestion(q){
@@ -341,7 +366,7 @@ function timeExpired(){
  $("timerPoints").textContent="0 балів";
 }
 function startGame(){
- current=0;score=0;used={fifty:false,audience:false,friend:false};locked=false;earned=[];
+ current=0;score=0;correctAnswers=0;gameStartedAt=Date.now();selectedProfileIndex=null;finalGift=null;resultSubmitted=false;used={fifty:false,audience:false,friend:false};locked=false;earned=[];
  ["fiftyBtn","audienceBtn","friendBtn"].forEach(id=>$(id).disabled=false);
  show("game");renderQuestion();
 }
@@ -431,12 +456,62 @@ function showFinal(){
  $("finalCode").innerHTML="";
  ["Л","І","Ц","Е","Й","172"].forEach(s=>{const d=document.createElement("div");d.className="code-cell";d.textContent=s;$("finalCode").appendChild(d);});
  const vote=$("voteOptions");vote.innerHTML="";
- profiles.forEach((p,i)=>{const b=document.createElement("button");b.className="profile-choice";b.textContent=p.name;b.addEventListener("click",()=>{vote.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("voteResult").textContent=`Твій вибір: ${p.name}. Дякуємо за участь!`;});vote.appendChild(b);});
+ selectedProfileIndex=null;
+ $("playerNickname").value="";
+ $("submitResultBtn").disabled=true;
+ $("submitResultBtn").textContent="НАДІСЛАТИ РЕЗУЛЬТАТ";
+ $("submitStatus").textContent="";
+ $("voteResult").textContent="";
+ profiles.forEach((p,i)=>{const b=document.createElement("button");b.className="profile-choice";b.textContent=p.name;b.addEventListener("click",()=>{selectedProfileIndex=i;vote.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("voteResult").textContent=`Твій вибір: ${p.name}. Тепер введи нікнейм і надішли результат.`;updateSubmitButton();});vote.appendChild(b);});
  if(GOOGLE_FORM_URL.trim()){
   $("qrArea").hidden=false;$("formLink").href=GOOGLE_FORM_URL;
   $("qrImage").src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(GOOGLE_FORM_URL);
  }else{$("qrArea").hidden=true;}
  show("final");
+}
+function updateSubmitButton(){
+ const nickname=$("playerNickname").value.trim();
+ $("submitResultBtn").disabled=!(selectedProfileIndex!==null && nickname.length>0 && !resultSubmitted);
+}
+async function submitGameResult(){
+ if(resultSubmitted)return;
+ const nickname=$("playerNickname").value.trim().replace(/\\s+/g," ");
+ if(!nickname){$("submitStatus").textContent="Введи нікнейм.";return;}
+ if(selectedProfileIndex===null){$("submitStatus").textContent="Спочатку обери профіль.";return;}
+ if(nickname.length>30){$("submitStatus").textContent="Нікнейм має містити не більше 30 символів.";return;}
+ if(!GOOGLE_SCRIPT_URL.startsWith("https://") || GOOGLE_SCRIPT_URL.includes("ВСТАВТЕ_URL")){
+  $("submitStatus").textContent="Інтеграцію ще не налаштовано: додай URL Google Apps Script у код гри.";
+  return;
+ }
+ const payload={
+  nickname:nickname,
+  profile:profiles[selectedProfileIndex].name,
+  score:score,
+  correctAnswers:correctAnswers,
+  totalQuestions:questions.length,
+  durationSeconds:Math.max(0,Math.round((Date.now()-gameStartedAt)/1000)),
+  gift:finalGift ? finalGift.name : "",
+  gameVersion:"4"
+ };
+ $("submitResultBtn").disabled=true;
+ $("submitResultBtn").textContent="НАДСИЛАННЯ...";
+ $("submitStatus").textContent="Надсилаємо результат до таблиці...";
+ try{
+  // text/plain avoids a CORS preflight; no-cors means the browser cannot read Apps Script's response.
+  await fetch(GOOGLE_SCRIPT_URL,{
+   method:"POST",
+   mode:"no-cors",
+   headers:{"Content-Type":"text/plain;charset=UTF-8"},
+   body:JSON.stringify(payload)
+  });
+  resultSubmitted=true;
+  $("submitResultBtn").textContent="РЕЗУЛЬТАТ НАДІСЛАНО";
+  $("submitStatus").textContent="Запит відправлено. Дякуємо за участь!";
+ }catch(error){
+  $("submitResultBtn").disabled=false;
+  $("submitResultBtn").textContent="СПРОБУВАТИ ЩЕ РАЗ";
+  $("submitStatus").textContent="Не вдалося відправити дані. Перевір підключення до інтернету та спробуй ще раз.";
+ }
 }
 function modal(title,content){
  $("modalTitle").textContent=title;$("modalContent").innerHTML=content;$("modal").classList.add("show");
@@ -467,6 +542,8 @@ $("startBtn").addEventListener("click",startGame);
 $("continueBtn").addEventListener("click",continueGame);
 $("profileContinue").addEventListener("click",()=>{show("game");renderQuestion();});
 $("restartBtn").addEventListener("click",restart);
+$("playerNickname").addEventListener("input",updateSubmitButton);
+$("submitResultBtn").addEventListener("click",submitGameResult);
 $("fiftyBtn").addEventListener("click",useFifty);
 $("audienceBtn").addEventListener("click",useAudience);
 $("friendBtn").addEventListener("click",useFriend);
