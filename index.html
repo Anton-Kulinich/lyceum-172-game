@@ -406,6 +406,7 @@ function chooseAnswer(index,button){
  const correct=button.dataset.correct==="true";
  document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;if(b.dataset.correct==="true")b.classList.add("correct");});
  if(correct){
+  correctAnswers++;
   const earnedPoints=pointsForRemaining(timeLeft);
   score+=earnedPoints;
   $("feedback").textContent=`Правильно! +${earnedPoints} балів. Чудова швидкість!`;
@@ -448,6 +449,7 @@ function showFinal(){
  stopTimer();
  if(!earned.includes(5))earned.push(5);
  const gift=gifts[Math.floor(Math.random()*gifts.length)];
+ finalGift=gift;
  $("giftIcon").textContent=gift.icon;
  $("giftName").textContent=gift.name;
  $("giftDescription").textContent=gift.description;
