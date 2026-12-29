@@ -538,85 +538,96 @@ async function submitGameResult(){
   $("submitStatus").textContent="Не вдалося відправити дані. Перевір підключення до інтернету та спробуй ще раз.";
  }
 }
-async function downloadCertificate(){
- if(selectedProfileIndex===null){
-  alert("Не вдалося визначити обраний профіль. Пройди гру ще раз.");
-  return;
- }
+function downloadCertificate(){
  const canvas=document.createElement("canvas");
- canvas.width=1600;canvas.height=1200;
+ canvas.width=2000;canvas.height=1320;
  const ctx=canvas.getContext("2d");
-
- // Зображення завантажуються зі своєї папки assets.
- // На GitHub Pages це same-origin ресурси, тому Base64 не потрібен.
- const loadImage = async (src) => {
-  const img = new Image();
-  img.src = src;
-  await img.decode();
-  return img;
- };
- const [schoolLogo, profileLogo] = await Promise.all([
+ const profileFiles=[
+  "linguistic.png",
+  "history-law.png",
+  "it.png",
+  "biomedical.png",
+  "engineering.png",
+  "bioengineering.png"
+ ];
+ const profileIndex=Number.isInteger(selectedProfileIndex)?selectedProfileIndex:0;
+ const profileName=profiles[profileIndex]?.name||"Профіль навчання";
+ const loadImage=src=>new Promise((resolve,reject)=>{
+  const image=new Image();
+  image.onload=()=>resolve(image);
+  image.onerror=()=>reject(new Error("Не вдалося завантажити логотип: "+src));
+  image.src=src;
+ });
+ Promise.all([
   loadImage("assets/lyceum-crest.png"),
-  loadImage(profileLogoFiles[selectedProfileIndex])
- ]);
- const drawContain = (img,x,y,w,h) => {
-  const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight);
-  const dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
-  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
- };
+  loadImage("assets/"+profileFiles[profileIndex])
+ ]).then(([schoolLogo,profileLogo])=>{
+  // Полотно та рамки — пропорційно збільшена версія погодженого макета 1000×660.
+  ctx.fillStyle="#fffaf0";ctx.fillRect(0,0,2000,1320);
+  ctx.fillStyle="#10264b";ctx.fillRect(44,40,1912,1240);
+  ctx.fillStyle="#fffaf0";ctx.fillRect(72,68,1856,1184);
+  ctx.strokeStyle="#c49a3a";ctx.lineWidth=10;ctx.strokeRect(108,96,1784,1128);
+  ctx.strokeStyle="#17365d";ctx.lineWidth=3;ctx.strokeRect(136,124,1728,1072);
 
- const bg=ctx.createLinearGradient(0,0,1600,1200);
- bg.addColorStop(0,"#fffaf0");bg.addColorStop(1,"#f1e3c2");
- ctx.fillStyle=bg;ctx.fillRect(0,0,1600,1200);
- ctx.fillStyle="#10264b";ctx.fillRect(34,34,1532,1132);
- ctx.fillStyle="#fffaf0";ctx.fillRect(54,54,1492,1092);
- ctx.strokeStyle="#c49a3a";ctx.lineWidth=8;ctx.strokeRect(82,82,1436,1036);
- ctx.strokeStyle="#17365d";ctx.lineWidth=2;ctx.strokeRect(101,101,1398,998);
+  // Декоративні крапки зверху та знизу.
+  ctx.fillStyle="#b1872f";
+  for(let x=200;x<=1800;x+=44){
+   ctx.beginPath();ctx.arc(x,178,4.8,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(x,1222,4.8,0,Math.PI*2);ctx.fill();
+  }
 
- // Оригінальний логотип ліцею.
- drawContain(schoolLogo,705,95,190,190);
- ctx.textAlign="center";
- ctx.fillStyle="#17365d";ctx.font="bold 36px Georgia,serif";
- ctx.fillText("ХАРКІВСЬКИЙ ЛІЦЕЙ №172",800,315);
+  // Логотипи по 300×300 px; правий зміщений на 40 px на полотні 2×.
+  const drawContained=(image,x,y,size)=>{
+   const scale=Math.min(size/image.naturalWidth,size/image.naturalHeight);
+   const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
+   ctx.drawImage(image,x+(size-width)/2,y+(size-height)/2,width,height);
+  };
+  drawContained(schoolLogo,188,212,300);
+  drawContained(profileLogo,1468,212,300);
 
- // Логотип і назва саме того профілю, який обрав учень.
- drawContain(profileLogo,650,335,300,190);
- ctx.fillStyle="#9a742b";ctx.font="bold 30px Georgia,serif";
- ctx.fillText(profiles[selectedProfileIndex].name.toUpperCase(),800,560,1280);
+  ctx.textAlign="center";ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#17365d";ctx.font="bold 50px Georgia,serif";
+  ctx.fillText("ХАРКІВСЬКИЙ ЛІЦЕЙ №172",1000,376,840);
 
- ctx.fillStyle="#b1872f";ctx.font="bold 76px Georgia,serif";
- ctx.fillText("СЕРТИФІКАТ",800,655);
- ctx.fillStyle="#17365d";ctx.font="34px Georgia,serif";
- ctx.fillText("учасника інтелектуальної гри",800,715);
- ctx.fillStyle="#172b4d";ctx.font="bold 66px Georgia,serif";
- ctx.fillText(`${studentFirstName} ${studentLastName}`,800,805,1280);
- ctx.strokeStyle="#c49a3a";ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(300,845);ctx.lineTo(1300,845);ctx.stroke();
- ctx.fillStyle="#17365d";ctx.font="30px Georgia,serif";
- ctx.fillText("«Хто хоче стати ліцеїстом?»",800,910);
- ctx.font="26px Georgia,serif";
- ctx.fillText("за активність, допитливість та проходження всіх випробувань",800,955);
- ctx.fillStyle="#9a742b";ctx.font="bold 32px Georgia,serif";
- ctx.fillText(`Результат: ${score.toLocaleString("uk-UA")} балів`,800,1010);
- ctx.fillStyle="#17365d";ctx.font="24px Georgia,serif";
- ctx.fillText(`Подарунок: ${finalGift ? finalGift.name : "участь у грі"}`,800,1055);
- ctx.fillText(new Date().toLocaleDateString("uk-UA"),800,1090);
+  ctx.fillStyle="#9a742b";ctx.font="bold 38px Georgia,serif";
+  ctx.fillText(profileName.toUpperCase(),1000,464,780);
 
- ctx.fillStyle="#b1872f";
- for(let x=155;x<=1445;x+=34){
-  ctx.beginPath();ctx.arc(x,145,4,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.arc(x,1120,4,0,Math.PI*2);ctx.fill();
- }
+  ctx.fillStyle="#b1872f";ctx.font="bold 98px Georgia,serif";
+  ctx.fillText("СЕРТИФІКАТ",1000,612,1040);
 
- try{
+  ctx.fillStyle="#17365d";ctx.font="44px Georgia,serif";
+  ctx.fillText("учасника інтелектуальної гри",1000,676,1000);
+
+  ctx.fillStyle="#172b4d";ctx.font="bold 86px Georgia,serif";
+  ctx.fillText(`${studentFirstName} ${studentLastName}`,1000,780,1520);
+
+  // Золота лінія розташована безпосередньо під ім’ям.
+  ctx.strokeStyle="#c49a3a";ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(380,814);ctx.lineTo(1620,814);ctx.stroke();
+
+  ctx.fillStyle="#17365d";ctx.font="38px Georgia,serif";
+  ctx.fillText("«Хто хоче стати ліцеїстом?»",1000,876,1200);
+
+  ctx.font="32px Georgia,serif";
+  ctx.fillText("за активність, допитливість та проходження всіх випробувань",1000,954,1400);
+
+  ctx.fillStyle="#9a742b";ctx.font="bold 44px Georgia,serif";
+  ctx.fillText(`Результат: ${score.toLocaleString("uk-UA")} балів`,1000,1040,1000);
+
+  ctx.fillStyle="#17365d";ctx.font="32px Georgia,serif";
+  ctx.fillText(`Подарунок: ${finalGift ? finalGift.name : "участь у грі"}`,1000,1102,1000);
+
+  ctx.font="32px Georgia,serif";
+  ctx.fillText(new Date().toLocaleDateString("uk-UA"),1000,1164,600);
+
   const link=document.createElement("a");
   link.download=`Сертифікат_${studentLastName}_${studentFirstName}.png`.replace(/\s+/g,"_");
   link.href=canvas.toDataURL("image/png");
   link.click();
- }catch(error){
-  console.error("Не вдалося створити PNG сертифіката:",error);
-  alert("Не вдалося сформувати сертифікат. Перевір, що гра запущена через GitHub Pages або локальний вебсервер.");
- }
+ }).catch(error=>{
+  console.error(error);
+  alert("Не вдалося створити сертифікат. Перевір, чи всі логотипи є в папці assets.");
+ });
 }
 function modal(title,content){
  $("modalTitle").textContent=title;$("modalContent").innerHTML=content;$("modal").classList.add("show");
